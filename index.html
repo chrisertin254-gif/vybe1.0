@@ -3,129 +3,149 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d19">
 <title>VYBE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d19;color:#f5f7ff;font-family:Arial,sans-serif;padding-bottom:85px}
-header{height:65px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a3c}
-.logo{font-size:27px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#328cff}
-.logo b{color:#ff963d}
+body{margin:0;background:#080d19;color:#f5f7ff;font-family:Arial,sans-serif;padding-bottom:80px}
+header{height:65px;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #202a3c}
+.logo{font-size:27px;font-weight:900}
+.logo span{color:#328cff}.logo b{color:#ff963d}
 button{cursor:pointer;border:0;color:white}
-.icon{background:#18243a;border-radius:50%;padding:10px;font-size:18px}
-.page{display:none;padding:16px}
-.page.active{display:block}
-.stories{display:flex;gap:15px;overflow-x:auto;padding:12px 0}
+.icon{background:#18243a;border-radius:50%;padding:10px}
+.page{display:none;padding:16px}.page.active{display:block}
+.stories{display:flex;gap:15px;overflow:auto;padding:12px 0}
 .story{text-align:center;min-width:60px;font-size:12px}
 .ring{width:55px;height:55px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#328cff,#ff963d);margin:auto auto 5px}
 .ring div{background:#18243a;border:2px solid #080d19;border-radius:50%;height:100%;display:grid;place-items:center}
 .card{background:#111b2c;border:1px solid #202d42;border-radius:16px;margin:14px 0;overflow:hidden}
 .posthead{display:flex;align-items:center;gap:10px;padding:13px}
 .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(45deg,#328cff,#ff963d);display:grid;place-items:center;font-weight:bold}
-.postimage{height:250px;background:linear-gradient(135deg,#152b4b,#26344b);display:grid;place-items:center;font-size:48px}
-.postactions{display:flex;gap:20px;padding:13px;font-size:20px}
+.postimage{height:250px;background:linear-gradient(135deg,#152b4b,#26344b);display:grid;place-items:center;font-size:40px}
+.postactions{display:flex;gap:20px;padding:13px}
 .postactions button{background:none;font-size:22px}
-.posttext{padding:0 14px 15px;color:#d4d9e5}
+.posttext{padding:0 14px 15px;color:#d4d9e5;white-space:pre-wrap}
 input,textarea{width:100%;padding:14px;background:#111b2c;border:1px solid #34425a;border-radius:12px;color:white;margin:10px 0}
 .primary{background:linear-gradient(90deg,#328cff,#ff963d);padding:13px 20px;border-radius:12px;font-weight:bold}
 nav{position:fixed;bottom:0;left:0;right:0;background:#101a2a;border-top:1px solid #27334a;display:flex;justify-content:space-around;padding:12px 3px}
 nav button{background:none;color:#8996ad;font-size:12px}
 nav button span{display:block;font-size:21px;margin-bottom:4px}
 nav button.selected{color:#55a3ff}
-h2{font-size:23px}
-.muted{color:#8996ad}
+h2{font-size:23px}.muted{color:#8996ad}
 </style>
 </head>
 <body>
 <header>
- <div class="logo"><span>V</span><b>YBE</b></div>
- <button class="icon" onclick="showPage('notifications')">♧</button>
+<div class="logo"><span>V</span><b>YBE</b></div>
+<button class="icon" onclick="showPage('notifications')">♧</button>
 </header>
 
 <section id="home" class="page active">
- <div class="stories">
-  <div class="story"><div class="ring"><div>＋</div></div>Your story</div>
-  <div class="story"><div class="ring"><div>J</div></div>Jordan</div>
-  <div class="story"><div class="ring"><div>M</div></div>Maya</div>
-  <div class="story"><div class="ring"><div>K</div></div>Kevin</div>
-  <div class="story"><div class="ring"><div>A</div></div>Alex</div>
- </div>
- <h2>Home feed</h2>
- <div id="feed">
-  <article class="card">
-   <div class="posthead"><div class="avatar">V</div><div><b>VYBE Community</b><div class="muted">Welcome to VYBE</div></div></div>
-   <div class="postimage">VYBE</div>
-   <div class="postactions"><button onclick="like(this)">♡</button><button onclick="alert('Comments coming soon')">♧</button><button onclick="sharePost()">↗</button></div>
-   <div class="posttext"><b>VYBE Community</b> Your space. Your people. Your vibe.</div>
-  </article>
- </div>
+<div class="stories">
+<div class="story"><div class="ring"><div>＋</div></div>Your story</div>
+<div class="story"><div class="ring"><div>J</div></div>Jordan</div>
+<div class="story"><div class="ring"><div>M</div></div>Maya</div>
+<div class="story"><div class="ring"><div>K</div></div>Kevin</div>
+<div class="story"><div class="ring"><div>A</div></div>Alex</div>
+</div>
+<h2>Home feed</h2>
+<div id="feed"></div>
 </section>
 
 <section id="search" class="page">
- <h2>Discover</h2>
- <input placeholder="Search people and posts...">
- <p class="muted">Explore what's happening on VYBE.</p>
+<h2>Discover</h2>
+<input id="searchInput" placeholder="Search people and posts..." oninput="searchPosts()">
+<div id="searchResults"></div>
 </section>
 
 <section id="create" class="page">
- <h2>Create a post</h2>
- <textarea id="postText" placeholder="What's your vibe?" rows="5"></textarea>
- <button class="primary" onclick="addPost()">Share post</button>
- <p class="muted">Photo and video uploads will be connected in a later step.</p>
+<h2>Create a post</h2>
+<textarea id="postText" placeholder="What's your vibe?" rows="5"></textarea>
+<button class="primary" onclick="addPost()">Share post</button>
 </section>
 
 <section id="reels" class="page">
- <h2>Reels</h2>
- <div class="card"><div class="postimage">▶</div><div class="posttext">Your video feed will appear here.</div></div>
+<h2>Reels</h2>
+<div class="card"><div class="postimage">▶</div><div class="posttext">Your video feed will appear here.</div></div>
 </section>
 
 <section id="profile" class="page">
- <div class="avatar" style="width:75px;height:75px">V</div>
- <h2>Your profile</h2>
- <p class="muted">@vybe_user</p>
- <p>0 posts　0 followers　0 following</p>
- <button class="primary" onclick="alert('Profile editing coming next')">Edit profile</button>
+<div class="avatar" style="width:75px;height:75px">V</div>
+<h2>Your profile</h2>
+<p class="muted">@vybe_user</p>
+<p id="postCount">0 posts</p>
+<button class="primary" onclick="alert('Profile editing is coming next')">Edit profile</button>
 </section>
 
 <section id="notifications" class="page">
- <h2>Notifications</h2>
- <p class="muted">You're all caught up.</p>
+<h2>Notifications</h2>
+<p class="muted">You're all caught up.</p>
 </section>
 
 <nav>
- <button class="selected" onclick="showPage('home',this)"><span>⌂</span>Home</button>
- <button onclick="showPage('search',this)"><span>⌕</span>Explore</button>
- <button onclick="showPage('create',this)"><span>＋</span>Create</button>
- <button onclick="showPage('reels',this)"><span>▷</span>Reels</button>
- <button onclick="showPage('profile',this)"><span>◉</span>Profile</button>
+<button class="selected" onclick="showPage('home',this)"><span>⌂</span>Home</button>
+<button onclick="showPage('search',this)"><span>⌕</span>Explore</button>
+<button onclick="showPage('create',this)"><span>＋</span>Create</button>
+<button onclick="showPage('reels',this)"><span>▷</span>Reels</button>
+<button onclick="showPage('profile',this)"><span>◉</span>Profile</button>
 </nav>
 
 <script>
+let posts=JSON.parse(localStorage.getItem('vybePosts')||'[]');
+function save(){localStorage.setItem('vybePosts',JSON.stringify(posts))}
 function showPage(id,button){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
- if(button)button.classList.add('selected');
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('selected'));
+if(button)button.classList.add('selected');
+}
+function render(){
+const feed=document.getElementById('feed');
+feed.innerHTML='';
+posts.forEach((post,index)=>{
+const card=document.createElement('article');
+card.className='card';
+const head=document.createElement('div');
+head.className='posthead';
+head.innerHTML='<div class="avatar">V</div><b>You</b>';
+const text=document.createElement('div');
+text.className='posttext';
+text.textContent=post.text;
+const actions=document.createElement('div');
+actions.className='postactions';
+const like=document.createElement('button');
+like.textContent=post.liked?'♥':'♡';
+like.onclick=()=>{posts[index].liked=!posts[index].liked;save();render()};
+const remove=document.createElement('button');
+remove.textContent='Delete';
+remove.onclick=()=>{posts.splice(index,1);save();render()};
+actions.append(like,remove);
+card.append(head,text,actions);
+feed.append(card);
+});
+document.getElementById('postCount').textContent=posts.length+' posts';
 }
 function addPost(){
- const input=document.getElementById('postText');
- const value=input.value.trim();
- if(!value){alert('Write something first');return}
- const card=document.createElement('article');
- card.className='card';
- card.innerHTML='<div class="posthead"><div class="avatar">V</div><b>You</b></div><div class="posttext"></div><div class="postactions"><button onclick="like(this)">♡</button><button>♧</button><button onclick="sharePost()">↗</button></div>';
- card.querySelector('.posttext').textContent=value;
- document.getElementById('feed').prepend(card);
- input.value='';
- showPage('home',document.querySelector('nav button'));
+const input=document.getElementById('postText');
+const value=input.value.trim();
+if(!value){alert('Write something first');return}
+posts.unshift({text:value,liked:false});
+save();input.value='';render();
+showPage('home',document.querySelector('nav button'));
 }
-function like(button){button.textContent=button.textContent==='♡'?'♥':'♡'}
-function sharePost(){
- if(navigator.share)navigator.share({title:'VYBE',text:'Check out VYBE'});
- else alert('Sharing is not available here');
+function searchPosts(){
+const q=document.getElementById('searchInput').value.toLowerCase();
+const results=document.getElementById('searchResults');
+results.innerHTML='';
+posts.filter(p=>p.text.toLowerCase().includes(q)).forEach(p=>{
+const item=document.createElement('p');
+item.className='card posttext';
+item.textContent=p.text;
+results.append(item);
+});
 }
+render();
 </script>
 </body>
 </html>
